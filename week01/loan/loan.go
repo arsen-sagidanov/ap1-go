@@ -2,7 +2,7 @@ package loan
 
 const MaxDays = 30
 
-func validatePeriod(days int) (bool, string) {
+func ValidatePeriod(days int) (bool, string) {
 	if days < 0 {
 		return false, "period cannot be negative"
 	}
