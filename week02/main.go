@@ -26,4 +26,15 @@ func main() {
 
 	fmt.Println(c.Add(b1))
 	fmt.Println(c.Add(b2))
+
+	found, err := c.FindByID(2)
+
+	if err != nil {
+		fmt.Println("error:", err)
+	} else {
+		fmt.Println("found:", found)
+	}
+
+	missing, err := c.FindByID(42)
+	fmt.Println(missing, err)
 }
