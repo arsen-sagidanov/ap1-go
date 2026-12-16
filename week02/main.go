@@ -1,22 +1,26 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"catalogapp/catalog"
+)
 
 func main() {
-
-	type Book struct {
-		ID     int
-		Title  string
-		Author string
-		Year   int
-	}
-
-	b1 := Book{
+	book1 := catalog.Book{
 		ID:     1,
 		Title:  "Learning GO",
 		Author: "Arsen",
 		Year:   2026,
 	}
 
-	fmt.Printf("%+v\n", b1)
+	book2 := catalog.Book{
+		ID:     2,
+		Title:  "Let's GO",
+		Author: "Alex Edwards",
+		Year:   2025,
+	}
+
+	fmt.Println(book1)
+	fmt.Println(book2)
 }
