@@ -37,4 +37,10 @@ func main() {
 
 	missing, err := c.FindByID(42)
 	fmt.Println(missing, err)
+
+	fmt.Println("Books in catalog:", c.Len())
+
+	for i, b := range c.All() {
+		fmt.Println(i+1, b)
+	}
 }
