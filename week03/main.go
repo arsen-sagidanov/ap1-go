@@ -2,20 +2,18 @@ package main
 
 import (
 	"fmt"
-	"sync"
 )
 
 func main() {
-	var wg sync.WaitGroup
-	for i := 1; i <= 5; i++ {
-		wg.Add(1)
+	ch := make(chan int, 2)
+	ch <- 10
+	ch <- 20
+	close(ch)
 
-		go func(n int) {
-			defer wg.Done()
-			fmt.Println("hello", n)
-		}(i)
-
-		wg.Wait()
-
+	for numbers := range ch {
+		fmt.Print(numbers, " ")
 	}
+
+	numbers, ok := <-ch
+	fmt.Println(numbers, ok)
 }
