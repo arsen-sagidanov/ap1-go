@@ -1,19 +1,14 @@
 package main
 
-import (
-	"fmt"
-)
+import "fmt"
 
 func main() {
-	ch := make(chan int, 2)
-	ch <- 10
-	ch <- 20
-	close(ch)
+	ch := make(chan string, 1)
 
-	for numbers := range ch {
-		fmt.Print(numbers, " ")
+	ch <- "ping"
+	close(ch)
+	for value := range ch {
+		fmt.Println(value)
 	}
 
-	numbers, ok := <-ch
-	fmt.Println(numbers, ok)
 }
